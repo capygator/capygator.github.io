@@ -3,14 +3,11 @@ interface Props {
   name: string;
   days: number;
   hourlyRate: number;
-  totalPrice: number;
-  prepaidPrice: number;
   description: string;
   highlighted?: boolean;
 }
 
-const { name, days, hourlyRate, totalPrice, prepaidPrice, description, highlighted = false } =
-  Astro.props;
+const { name, days, hourlyRate, description, highlighted = false } = Astro.props;
 
 const fmt = (n: number) =>
   new Intl.NumberFormat("de-DE", {
@@ -23,13 +20,11 @@ const fmt = (n: number) =>
 <div class:list={["pricing-card", { highlighted }]}>
   {highlighted && <div class="pricing-badge">Beliebt</div>}
   <h3 class="pricing-name">{name}</h3>
-  <p class="pricing-days">{days} Tage</p>
+  <p class="pricing-days">ab {days} Tagen</p>
   <div class="pricing-rate">
     <span class="pricing-hourly">{fmt(hourlyRate)}</span>
     <span class="pricing-per">/ Stunde</span>
   </div>
-  <p class="pricing-total">{fmt(totalPrice)} Festpreis</p>
-  <p class="pricing-prepaid">{fmt(prepaidPrice)} bei Vorkasse</p>
   <p class="pricing-desc">{description}</p>
   <a href="/kontakt" class="pricing-cta">
     Anfragen
@@ -112,7 +107,7 @@ const fmt = (n: number) =>
     display: flex;
     align-items: baseline;
     gap: 0.35rem;
-    margin-bottom: 0.25rem;
+    margin-bottom: 1.5rem;
   }
 
   .pricing-hourly {
@@ -126,21 +121,6 @@ const fmt = (n: number) =>
   .pricing-per {
     color: var(--color-text-muted);
     font-size: 0.85rem;
-  }
-
-  .pricing-total {
-    color: var(--color-accent);
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 0.2rem;
-  }
-
-  .pricing-prepaid {
-    color: var(--color-accent);
-    font-size: 0.85rem;
-    font-weight: 600;
-    opacity: 0.75;
-    margin-bottom: 1.5rem;
   }
 
   .pricing-desc {

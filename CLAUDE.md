@@ -95,7 +95,7 @@ Inhalte stehen als Arrays im Frontmatter und werden serverseitig gerendert. Einz
 
 ## Preise
 
-3 Pakete (PricingCard): Sprint 5 Tage 200 €/h · Projekt 20 Tage 170 €/h · Partnerschaft 100 Tage 140 €/h, 5 % Vorkasse-Rabatt. Alle Preise netto. FAQ + Schema.org Offer/FAQPage.
+3 Pakete (PricingCard): Sprint ab 5 Tagen 200 €/h · Projekt ab 20 Tagen 170 €/h · Partnerschaft ab 100 Tagen 140 €/h („Beliebt“). Nur Stundensätze, keine Festpreise. Alle Preise netto. Schema.org Offer mit Stundensatz.
 
 ## Design-System
 

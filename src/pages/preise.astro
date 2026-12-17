@@ -4,67 +4,13 @@ import PricingCard from "../components/ui/PricingCard.astro";
 import CTABanner from "../components/sections/CTABanner.astro";
 import { HeroSpline } from "../components/ui/HeroSpline";
 
-const faqs = [
-  {
-    q: "Was ist ein Arbeitstag?",
-    a: "8 Stunden, remote oder vor Ort bei Ihnen. Remote ist der Standard, vor Ort nach Absprache.",
-  },
-  {
-    q: "Fallen Reisekosten an?",
-    a: "Remote: keine. Vor Ort: Reisekosten nach Aufwand. Ich kläre das transparent vor Projektstart.",
-  },
-  {
-    q: "Kann ich Tage nachbuchen?",
-    a: "Ja, innerhalb eines laufenden Pakets können wir flexibel aufstocken — zum jeweiligen Paketpreis.",
-  },
-  {
-    q: "Wie schnell sind Sie verfügbar?",
-    a: "In der Regel innerhalb von 2-4 Wochen. Für dringende Themen finden wir meistens eine Lösung.",
-  },
-  {
-    q: "Was passiert nach dem Paket?",
-    a: "Ihr Team ist eigenständig, oder wir verlängern. Kein Lock-in, keine versteckten Folgekosten.",
-  },
-  {
-    q: "Gibt es eine Zufriedenheitsgarantie?",
-    a: "Wenn nach dem ersten Sprint-Tag die Richtung nicht stimmt, stelle ich keine weiteren Tage in Rechnung.",
-  },
-  {
-    q: "Arbeiten Sie auch mit bestehenden Teams zusammen?",
-    a: "Ja — und das ist oft der wirkungsvollste Ansatz. Ich arbeite direkt mit Ihrem Daten-Team zusammen, führe Code-Reviews durch und übertrage Wissen, damit Ihr Team nach dem Projekt eigenständig weiterarbeiten kann.",
-  },
-  {
-    q: "Welche Branchen kennen Sie?",
-    a: "Erfahrung aus Produktion, Handel, Dienstleistung und öffentlichem Sektor im DACH-Raum. Die Datenprobleme ähneln sich oft branchenübergreifend mehr als man denkt.",
-  },
-  {
-    q: "Remote oder vor Ort — was empfehlen Sie?",
-    a: "Remote ist für 90% der Arbeiten effizienter und spart Ihnen Reisekosten. Vor-Ort-Termine machen Sinn für Kick-offs, Workshops und Stakeholder-Präsentationen.",
-  },
-];
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: a,
-    },
-  })),
-};
-
 const offerSchemas = [
   {
     "@context": "https://schema.org",
     "@type": "Offer",
-    name: "Sprint — 5 Tage Power BI & Fabric",
+    name: "Sprint — ab 5 Tagen Power BI & Fabric",
     description:
       "In 5 Tagen wissen Sie, wo Sie stehen. Assessment, Workshop oder ein konkretes Problem gelöst.",
-    price: "8000",
-    priceCurrency: "EUR",
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       price: "200",
@@ -86,11 +32,9 @@ const offerSchemas = [
   {
     "@context": "https://schema.org",
     "@type": "Offer",
-    name: "Projekt — 20 Tage Power BI & Fabric",
+    name: "Projekt — ab 20 Tagen Power BI & Fabric",
     description:
       "Von Assessment bis Go-Live. Eine Fabric-Migration, ein Semantic Model, eine BI App — fertig und übergeben.",
-    price: "27200",
-    priceCurrency: "EUR",
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       price: "170",
@@ -112,11 +56,9 @@ const offerSchemas = [
   {
     "@context": "https://schema.org",
     "@type": "Offer",
-    name: "Partnerschaft — 100 Tage Power BI & Fabric",
+    name: "Partnerschaft — ab 100 Tagen Power BI & Fabric",
     description:
       "Ihr externer BI-Lead. Planung, Umsetzung und Coaching — solange wie nötig, nicht länger.",
-    price: "112000",
-    priceCurrency: "EUR",
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       price: "140",
@@ -137,13 +79,13 @@ const offerSchemas = [
   },
 ];
 
-const preiseSchemas = [faqSchema, ...offerSchemas];
+const preiseSchemas = offerSchemas;
 ---
 
 <PageLayout
   schema={preiseSchemas}
   title="Preise — Transparent und fair | Capygator"
-  description="Drei Pakete für Power BI & Microsoft Fabric im DACH-Mittelstand. Ab 140 €/h, 5% Rabatt bei Vorkasse — Sprint, Projekt oder Partnerschaft. Transparent und ohne Überraschungen."
+  description="Drei Pakete für Power BI & Microsoft Fabric im DACH-Mittelstand. Ab 140 €/h — Sprint, Projekt oder Partnerschaft. Transparent und ohne Überraschungen."
 >
   <link rel="preconnect" href="https://prod.spline.design" slot="head" />
 
@@ -175,8 +117,6 @@ const preiseSchemas = [faqSchema, ...offerSchemas];
             name="Sprint"
             days={5}
             hourlyRate={200}
-            totalPrice={8000}
-            prepaidPrice={7600}
             description="In 5 Tagen wissen Sie, wo Sie stehen. Assessment, Workshop oder ein konkretes Problem gelöst."
           />
         </div>
@@ -185,10 +125,7 @@ const preiseSchemas = [faqSchema, ...offerSchemas];
             name="Projekt"
             days={20}
             hourlyRate={170}
-            totalPrice={27200}
-            prepaidPrice={24480}
             description="Von Assessment bis Go-Live. Eine Fabric-Migration, ein Semantic Model, eine BI App — fertig und übergeben."
-            highlighted
           />
         </div>
         <div class="animate-fade-up delay-7">
@@ -196,8 +133,7 @@ const preiseSchemas = [faqSchema, ...offerSchemas];
             name="Partnerschaft"
             days={100}
             hourlyRate={140}
-            totalPrice={112000}
-            prepaidPrice={98560}
+            highlighted
             description="Ihr externer BI-Lead. Planung, Umsetzung und Coaching — solange wie nötig, nicht länger."
           />
         </div>
@@ -205,23 +141,6 @@ const preiseSchemas = [faqSchema, ...offerSchemas];
       <p class="pricing-note">
         Alle Preise netto, zzgl. MwSt. Abrechnung nach Aufwand innerhalb des Pakets.
       </p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq-section">
-    <div class="container">
-      <h2 class="faq-title">Häufige Fragen</h2>
-      <div class="faq-list">
-        {
-          faqs.map((faq) => (
-            <details class="faq-item">
-              <summary class="faq-question">{faq.q}</summary>
-              <p class="faq-answer">{faq.a}</p>
-            </details>
-          ))
-        }
-      </div>
     </div>
   </section>
 
@@ -278,69 +197,6 @@ const preiseSchemas = [faqSchema, ...offerSchemas];
     color: var(--color-text-muted);
     font-size: 0.8rem;
     margin-top: 2rem;
-  }
-
-  .faq-section {
-    padding: 4rem 0;
-    position: relative;
-    z-index: 2;
-  }
-
-  .faq-title {
-    font-size: clamp(24px, 3vw, 32px);
-    margin-bottom: 2rem;
-  }
-
-  .faq-list {
-    max-width: 640px;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .faq-item {
-    border-bottom: 1px solid var(--color-border);
-    padding: 1.25rem 0;
-  }
-
-  .faq-question {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 17px;
-    color: var(--color-text-primary);
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .faq-question::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq-question:focus-visible {
-    outline: none;
-  }
-
-  .faq-question::after {
-    content: "+";
-    color: var(--color-accent);
-    font-size: 1.25rem;
-    font-weight: 400;
-    transition: transform 0.2s;
-  }
-
-  .faq-item[open] .faq-question::after {
-    transform: rotate(45deg);
-  }
-
-  .faq-answer {
-    color: var(--color-text-secondary);
-    font-size: 15.5px;
-    line-height: 1.6;
-    margin-top: 1rem;
-    padding-right: 2rem;
   }
 
   @media (max-width: 768px) {
