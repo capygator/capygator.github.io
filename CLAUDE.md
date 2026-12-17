@@ -118,7 +118,7 @@ Tokens in `src/styles/global.css` (`@theme`). Unterseiten nutzen nur diese Varia
 
 ## Logo
 
-- Navigation + Footer: `public/images/web_logo.png`
+- Navigation + Footer: `public/images/web_logo-transparent.png` (freigestellt aus `web_logo.png`)
 - Favicon: `public/favicon.svg`
 - Schema.org-Logo: `public/images/capygator-logo.png`
 
