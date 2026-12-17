@@ -75,7 +75,7 @@ const phaseData: [string, [string, string, string][]][] = [
       ["a", "Umsetzen", "Feature-Branch, Notebook-Code"],
       ["r", "Pull Request", "commit, push, PR mit Beschreibung"],
       ["r", "main", "Merge entspricht dem DEV-Stand"],
-      ["f", "Update from Git", "durch Ihr Team in der Fabric-Oberfläche"],
+      ["m+f", "Update from Git", "in der Fabric-Oberfläche"],
     ],
   ],
   [
@@ -84,7 +84,7 @@ const phaseData: [string, [string, string, string][]][] = [
       ["f", "Läufe DEV / TEST", "Jobs und DAX – nie in PROD"],
       ["a", "Prüfen", "Logs und Daten, Belege PASS / FAIL / SKIP"],
       ["m", "Gate", "Probelauf, dann scharf, mit Snapshot"],
-      ["f", "Deployment Pipeline", "DEV → TEST → PROD, durch Ihr Team"],
+      ["m+f", "Deployment Pipeline", "DEV → TEST → PROD"],
       ["a", "Dokumentieren", "Journal und Task – dann der nächste"],
     ],
   ],
@@ -92,13 +92,22 @@ const phaseData: [string, [string, string, string][]][] = [
 let stepNo = 0;
 const phases = phaseData.map(([title, steps]) => ({
   title,
-  steps: steps.map(([o, label, desc]) => ({
-    no: ++stepNo,
-    color: owners[o][1],
-    who: owners[o][0],
-    label,
-    desc,
-  })),
+  // Owner-Schlüssel "m+f" = zwei Beteiligte: Kreis links Team-, rechts Fabric-Farbe
+  steps: steps.map(([o, label, desc]) => {
+    const keys = o.split("+");
+    const colors = keys.map((k) => owners[k][1]);
+    return {
+      no: ++stepNo,
+      color: colors[colors.length - 1],
+      badge:
+        colors.length > 1
+          ? `linear-gradient(90deg, ${colors[0]} 50%, ${colors[1]} 50%)`
+          : colors[0],
+      who: keys.map((k) => owners[k][0]).join(" + "),
+      label,
+      desc,
+    };
+  }),
 }));
 
 /* ---------- Vergleich ---------- */
@@ -688,7 +697,7 @@ const guardrails = [
               <h3>{phase.title}</h3>
               <ol>
                 {phase.steps.map((s) => (
-                  <li style={`--c:${s.color}`}>
+                  <li style={`--c:${s.color};--badge:${s.badge}`}>
                     <span class="no">{s.no}</span>
                     <span>
                       <b>{s.label}</b>
@@ -1677,7 +1686,7 @@ const guardrails = [
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: var(--c);
+    background: var(--badge, var(--c));
     color: #081315;
     font:
       600 13px/26px "Space Grotesk",
