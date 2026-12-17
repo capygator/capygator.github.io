@@ -103,6 +103,11 @@ const phases = phaseData.map(([title, steps]) => ({
         colors.length > 1
           ? `linear-gradient(90deg, ${colors[0]} 50%, ${colors[1]} 50%)`
           : colors[0],
+      // Randstreifen: oben erste, unten zweite Farbe
+      stripe:
+        colors.length > 1
+          ? `linear-gradient(180deg, ${colors[0]} 50%, ${colors[1]} 50%)`
+          : colors[0],
       who: keys.map((k) => owners[k][0]).join(" + "),
       label,
       desc,
@@ -697,7 +702,7 @@ const guardrails = [
               <h3>{phase.title}</h3>
               <ol>
                 {phase.steps.map((s) => (
-                  <li style={`--c:${s.color};--badge:${s.badge}`}>
+                  <li style={`--c:${s.color};--badge:${s.badge};--stripe:${s.stripe}`}>
                     <span class="no">{s.no}</span>
                     <span>
                       <b>{s.label}</b>
@@ -1672,14 +1677,25 @@ const guardrails = [
     gap: 8px;
   }
   .phase li {
+    position: relative;
     display: flex;
     gap: 12px;
     align-items: flex-start;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-left: 4px solid var(--c);
+    border-left: 4px solid transparent;
     border-radius: 10px;
     padding: 12px 14px;
+  }
+  /* Randstreifen als Ebene, damit er auch zweifarbig sein kann */
+  .phase li::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px -1px -4px;
+    border-radius: 10px;
+    background: var(--stripe, var(--c));
+    clip-path: inset(0 calc(100% - 4px) 0 0);
+    pointer-events: none;
   }
   .no {
     flex: none;
