@@ -15,7 +15,7 @@ const {
     <h2 class="cta-headline">{headline}</h2>
     <p class="cta-subline">{subline}</p>
     <div class="cta-actions">
-      <a href="/kontakt" class="cta-btn-primary">
+      <a href="/kontakt" class="btn">
         Erstgespräch vereinbaren
         <svg
           width="16"
@@ -26,7 +26,7 @@ const {
           viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg
         >
       </a>
-      <a href="/preise" class="cta-btn-secondary">Preise ansehen ↓</a>
+      <a href="mailto:info@capygator.com" class="btn ghost">info@capygator.com</a>
     </div>
   </div>
 </section>
@@ -35,7 +35,7 @@ const {
   .cta-banner {
     position: relative;
     z-index: 2;
-    padding: 5rem 0;
+    padding: var(--spacing-section) 0;
   }
 
   .cta-inner {
@@ -55,14 +55,12 @@ const {
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    background: linear-gradient(90deg, transparent, var(--color-cta), transparent);
   }
 
   .cta-headline {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-size: clamp(28px, 3.6vw, 40px);
     margin-bottom: 1rem;
   }
 
@@ -80,36 +78,6 @@ const {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-  }
-
-  .cta-btn-primary {
-    background: var(--color-accent);
-    color: var(--color-bg-primary);
-    padding: 0.75rem 1.5rem;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    font-family: var(--font-display);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: opacity 0.15s;
-  }
-
-  .cta-btn-primary:hover {
-    opacity: 0.9;
-  }
-
-  .cta-btn-secondary {
-    color: var(--color-text-secondary);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.2s;
-  }
-
-  .cta-btn-secondary:hover {
-    color: var(--color-text-primary);
   }
 
   @media (max-width: 768px) {
