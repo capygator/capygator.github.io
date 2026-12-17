@@ -12,9 +12,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // BreadcrumbList auto-generieren für alle Unterseiten
 const pathNames: Record<string, string> = {
-  fabric: "Microsoft Fabric",
-  "power-bi": "Power BI",
-  "agentic-engineering": "Agentic Engineering",
   preise: "Preise",
   kontakt: "Kontakt",
   impressum: "Impressum",
@@ -85,18 +82,15 @@ import "../styles/global.css";
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Datatype:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript
       ><link
-        href="https://fonts.googleapis.com/css2?family=Datatype:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet"
       /></noscript
     >
-
-    <!-- Spline CDN -->
-    <link rel="preconnect" href="https://prod.spline.design" />
 
     <!-- Page-specific head content (preloads, etc.) -->
     <slot name="head" />
@@ -126,7 +120,7 @@ import "../styles/global.css";
         "@type": "ProfessionalService",
         name: "Capygator",
         description:
-          "Power BI & Microsoft Fabric Experte in der DACH-Region. Strategie, Architektur, Coaching.",
+          "Full-Stack-Agent für Microsoft Fabric: Datenintegration, Lakehouse, Semantic Models, Power BI und Data Marketplace – DACH-Region.",
         url: Astro.site?.toString(),
         logo: new URL("/images/capygator-logo.png", Astro.site).toString(),
         priceRange: "€€€",
@@ -147,63 +141,7 @@ import "../styles/global.css";
     />
   </head>
   <body>
-    <script is:inline>
-      // Apply saved theme/font immediately to prevent flash
-      (function () {
-        var t = localStorage.getItem("capygator-theme");
-        if (t === "notebook") {
-          var r = document.documentElement;
-          r.style.setProperty("--color-bg-primary", "#f9f9f9");
-          r.style.setProperty("--color-bg-secondary", "#f0efe8");
-          r.style.setProperty("--color-bg-card", "#ffffff");
-          r.style.setProperty("--color-bg-card-hover", "#f5f3eb");
-          r.style.setProperty("--color-accent", "#5d4037");
-          r.style.setProperty("--color-accent-dim", "rgba(93,64,55,0.1)");
-          r.style.setProperty("--color-accent-mid", "rgba(93,64,55,0.25)");
-          r.style.setProperty("--color-accent-bright", "#4e342e");
-          r.style.setProperty("--color-text-primary", "#3a3a3a");
-          r.style.setProperty("--color-text-secondary", "#505050");
-          r.style.setProperty("--color-text-muted", "#808080");
-          r.style.setProperty("--color-border", "#c8c4b8");
-          r.style.setProperty("--color-border-hover", "#a09a8c");
-        }
-        var f = localStorage.getItem("capygator-font-family");
-        if (f) {
-          r = document.documentElement;
-          r.style.setProperty("--font-display", f);
-          r.style.setProperty("--font-body", f);
-        }
-      })();
-    </script>
     <!-- Page content -->
     <slot />
-
-    <!-- Scroll-triggered animations via IntersectionObserver -->
-    <script>
-      const elements = document.querySelectorAll("[data-animate]");
-
-      // Fallback: show all animated elements after 2s in case observer doesn't fire
-      const fallbackTimer = setTimeout(() => {
-        elements.forEach((el) => el.classList.add("in-view"));
-      }, 2000);
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-              observer.unobserve(entry.target);
-            }
-          });
-          // Clear fallback once all elements are visible
-          if (document.querySelectorAll("[data-animate]:not(.in-view)").length === 0) {
-            clearTimeout(fallbackTimer);
-          }
-        },
-        { threshold: 0.05, rootMargin: "0px 0px 60px 0px" }
-      );
-
-      elements.forEach((el) => observer.observe(el));
-    </script>
   </body>
 </html>

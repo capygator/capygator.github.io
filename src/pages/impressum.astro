@@ -67,35 +67,35 @@ import PageLayout from "../layouts/PageLayout.astro";
 
 <style>
   .legal-page {
-    padding: 10rem 0 6rem;
+    padding: var(--spacing-section) 0;
     position: relative;
     z-index: 2;
   }
 
   .legal-content {
-    max-width: 640px;
+    max-width: 760px;
   }
 
   .legal-content h1 {
-    font-size: 2rem;
+    font-size: clamp(30px, 4vw, 40px);
     margin-bottom: 2rem;
   }
 
   .legal-content h2 {
-    font-size: 1.15rem;
+    font-size: 20px;
     margin-top: 2.5rem;
     margin-bottom: 0.75rem;
   }
 
   .legal-content h3 {
-    font-size: 0.95rem;
+    font-size: 17px;
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
   }
 
   .legal-content p {
-    font-size: 0.9rem;
-    line-height: 1.75;
+    font-size: 15.5px;
+    line-height: 1.7;
     color: var(--color-text-secondary);
   }
 
