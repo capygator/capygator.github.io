@@ -8,12 +8,19 @@ interface Props {
   description: string;
   ogImage?: string;
   schema?: object | object[];
+  noindex?: boolean;
 }
 
-const { title, description, ogImage, schema } = Astro.props;
+const { title, description, ogImage, schema, noindex } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} ogImage={ogImage} schema={schema}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  schema={schema}
+  noindex={noindex}
+>
   <slot name="head" slot="head" />
   <Header />
   <main id="top">

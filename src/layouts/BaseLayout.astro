@@ -4,9 +4,17 @@ interface Props {
   description: string;
   ogImage?: string;
   schema?: object | object[];
+  /** Seite nicht indexieren (z. B. 404): robots noindex, kein Canonical, keine Breadcrumbs */
+  noindex?: boolean;
 }
 
-const { title, description, ogImage = "/images/capygator-og.png", schema } = Astro.props;
+const {
+  title,
+  description,
+  ogImage = "/images/capygator-og.png",
+  schema,
+  noindex = false,
+} = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
@@ -19,7 +27,7 @@ const pathNames: Record<string, string> = {
 };
 const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
 const breadcrumbSchema =
-  pathSegments.length > 0
+  !noindex && pathSegments.length > 0
     ? {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -60,7 +68,13 @@ import "../styles/global.css";
     <!-- SEO -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonicalURL} />
+      )
+    }
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

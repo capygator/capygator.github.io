@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          # volle Historie: Sitemap-lastmod je Seite aus git log
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v5

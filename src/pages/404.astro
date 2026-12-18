@@ -1,0 +1,40 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+---
+
+<PageLayout
+  title="Seite nicht gefunden | Capygator"
+  description="Diese Seite gibt es nicht (mehr). Weiter zur Startseite, zu den Preisen oder zum Kontakt."
+  noindex
+>
+  <section class="page-hero band notfound">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>Diese Seite gibt es nicht <span class="text-accent">(mehr).</span></h1>
+      <p class="lead">
+        Kein Grund zur Unruhe. Die früheren Seiten zu Fabric, Power BI und Agentic Engineering
+        stecken jetzt auf der Startseite.
+      </p>
+      <div class="notfound-actions">
+        <a class="btn" href="/">Zur Startseite</a>
+        <a class="btn ghost" href="/preise">Preise</a>
+        <a class="btn ghost" href="/kontakt">Gespräch vereinbaren</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .notfound {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 2rem;
+  }
+</style>
