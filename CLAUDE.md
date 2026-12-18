@@ -33,7 +33,6 @@ Astro 5.x Static Site mit React 19 Islands für Interaktivität. TailwindCSS 4.x
 
 ### Schlüssel-Abhängigkeiten
 
-- `framer-motion` — Animationen in React-Komponenten
 - `@splinetool/react-spline` — 3D-Spline-Szenen im Hero
 - `clsx` + `tailwind-merge` — Bedingte CSS-Klassen via `cn()`
 
