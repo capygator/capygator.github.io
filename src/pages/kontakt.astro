@@ -43,7 +43,7 @@ const contactSchema = {
   </section>
 
   <section class="contact-section">
-    <div class="container">
+    <div class="container contact-layout">
       <div class="contact-form-wrapper animate-fade-up delay-5">
         <div
           aria-live="polite"
@@ -134,6 +134,28 @@ const contactSchema = {
           </div>
         </form>
       </div>
+
+      <aside class="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title">So geht es weiter</h2>
+        <ol>
+          <li>
+            <h3>Antwort am nächsten Werktag</h3>
+            <p>Ich lese Ihre Nachricht selbst und melde mich mit Terminvorschlägen.</p>
+          </li>
+          <li>
+            <h3>Gespräch, 30 Minuten</h3>
+            <p>Wir klären Ihr Vorhaben, Ihre D365- und Fabric-Umgebung und was Sie brauchen.</p>
+          </li>
+          <li>
+            <h3>Fit-Check mit Festpreisangebot</h3>
+            <p>
+              1 bis 1,5 Tage, 1.900 €. Danach wissen Sie, was es kostet. Bei Beauftragung wird der
+              Betrag voll angerechnet.
+            </p>
+          </li>
+        </ol>
+        <a class="next-steps-link" href="/preise">Preise und Produkte ansehen</a>
+      </aside>
     </div>
   </section>
 </PageLayout>
@@ -145,9 +167,93 @@ const contactSchema = {
     z-index: 2;
   }
 
-  /* FORM */
+  /* FORM + ABLAUF */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+
   .contact-form-wrapper {
     max-width: 760px;
+  }
+
+  /* gleiche Oberkante wie das Formular (Statuszeile 1.5rem + 0.5rem) */
+  .next-steps {
+    padding-top: 2rem;
+  }
+
+  .next-steps h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .next-steps ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .next-steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 44px;
+  }
+
+  .next-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: 700 14px/1 var(--font-display);
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent-deep);
+  }
+
+  /* Verbindungslinie zwischen den Schritten */
+  .next-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 34px;
+    bottom: -14px;
+    width: 1px;
+    background: var(--color-border);
+  }
+
+  .next-steps h3 {
+    font-size: 16px;
+    font-family: var(--font-display);
+    line-height: 1.75;
+  }
+
+  .next-steps p {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--color-text-secondary);
+  }
+
+  .next-steps-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .contact-form {
