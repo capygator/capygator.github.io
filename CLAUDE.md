@@ -25,6 +25,7 @@ Astro 5.x Static Site mit React 19 Islands für Interaktivität. TailwindCSS 4.x
 - `src/components/ui/` — UI-Komponenten (HeroSpline = Spline-Roboter auf /preise, card.tsx)
 - `src/styles/global.css` — Design-System mit TailwindCSS @theme (Custom Properties für Farben, Typografie, Spacing)
 - `src/lib/utils.ts` — `cn()` (clsx + twMerge) und `formatEuro()`
+- `src/lib/icons.ts` — eigenes Linien-Icon-Set (24er-Raster, Strich 1,5, `currentColor`), `iconAttrs`/`strokeAttrs` für `<svg>`/`<g>`
 - `public/` — Statische Assets (Logo, CNAME, favicon, robots.txt)
 
 ### Path-Aliases (tsconfig.json)
