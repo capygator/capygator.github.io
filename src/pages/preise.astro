@@ -1,106 +1,200 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
-import PricingCard from "../components/ui/PricingCard.astro";
 import CTABanner from "../components/sections/CTABanner.astro";
 import { HeroSpline } from "../components/ui/HeroSpline";
+import { formatEuro } from "../lib/utils";
 
-const offerSchemas = [
+interface Product {
+  name: string;
+  domain: "Vertrieb" | "Produktion" | "Logistik";
+  who: string;
+  text: string;
+  kpis: string;
+  blocks: string;
+  price: number;
+}
+
+const promises = [
+  { t: "Fester Preis, fester Umfang", d: "Sie wissen vorher, was Sie bekommen und was es kostet." },
   {
-    "@context": "https://schema.org",
-    "@type": "Offer",
-    name: "Sprint — ab 5 Tagen Power BI & Fabric",
-    description:
-      "In 5 Tagen wissen Sie, wo Sie stehen. Assessment, Workshop oder ein konkretes Problem gelöst.",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: "200",
-      priceCurrency: "EUR",
-      unitText: "Stunde",
-    },
-    seller: {
-      "@type": "ProfessionalService",
-      name: "Capygator",
-      url: "https://capygator.com",
-    },
-    url: "https://capygator.com/preise",
-    eligibleRegion: [
-      { "@type": "Country", name: "Germany" },
-      { "@type": "Country", name: "Austria" },
-      { "@type": "Country", name: "Switzerland" },
-    ],
+    t: "Schnell",
+    d: "Die Bausteine für D365 F&O liegen bereit und werden an Ihre Umgebung angepasst.",
   },
+  { t: "Nachweisbar", d: "Jede Prüfung endet mit einem Beleg: PASS, FAIL oder SKIP." },
   {
-    "@context": "https://schema.org",
-    "@type": "Offer",
-    name: "Projekt — ab 20 Tagen Power BI & Fabric",
-    description:
-      "Von Assessment bis Go-Live. Eine Fabric-Migration, ein Semantic Model, eine BI App — fertig und übergeben.",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: "170",
-      priceCurrency: "EUR",
-      unitText: "Stunde",
-    },
-    seller: {
-      "@type": "ProfessionalService",
-      name: "Capygator",
-      url: "https://capygator.com",
-    },
-    url: "https://capygator.com/preise",
-    eligibleRegion: [
-      { "@type": "Country", name: "Germany" },
-      { "@type": "Country", name: "Austria" },
-      { "@type": "Country", name: "Switzerland" },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Offer",
-    name: "Partnerschaft — ab 100 Tagen Power BI & Fabric",
-    description:
-      "Ihr externer BI-Lead. Planung, Umsetzung und Coaching — solange wie nötig, nicht länger.",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: "140",
-      priceCurrency: "EUR",
-      unitText: "Stunde",
-    },
-    seller: {
-      "@type": "ProfessionalService",
-      name: "Capygator",
-      url: "https://capygator.com",
-    },
-    url: "https://capygator.com/preise",
-    eligibleRegion: [
-      { "@type": "Country", name: "Germany" },
-      { "@type": "Country", name: "Austria" },
-      { "@type": "Country", name: "Switzerland" },
-    ],
+    t: "Wiederverwendbar",
+    d: "Alle Produkte nutzen dieselben Bausteine. Jedes weitere wird dadurch günstiger.",
   },
 ];
 
-const preiseSchemas = offerSchemas;
+const steps = [
+  {
+    t: "Fit-Check",
+    d: "Ich prüfe D365, Customizing, Fabric-Kapazität und Rechte und mache Ihnen ein Festpreisangebot.",
+    p: `${formatEuro(1900)}, wird angerechnet`,
+  },
+  {
+    t: "Plattform-Starter",
+    d: "DEV, TEST und PROD mit Git und Deployment Pipeline, D365-Anbindung, Lakehouse und Data Marketplace.",
+    p: `Einmalig ${formatEuro(9900)}`,
+  },
+  {
+    t: "Produkte aus dem Store",
+    d: "Fertige Analyseprodukte aus dem Katalog, an Ihre Umgebung angepasst.",
+    p: "Je Produkt zum Festpreis",
+  },
+  {
+    t: "Neues Produkt",
+    d: "Was der Store nicht abdeckt, baue ich nach eigenem Fit-Check neu.",
+    p: "Festpreis nach Fit-Check",
+  },
+  {
+    t: "Betrieb im Abo",
+    d: "Beginnt mit dem ersten Go-live und läuft danach parallel weiter.",
+    p: "Monatlich, je Produkt",
+  },
+];
+
+const products: Product[] = [
+  {
+    name: "Sales",
+    domain: "Vertrieb",
+    who: "Vertrieb, Geschäftsführung",
+    text: "Auftragseingang, Umsatz und Forecast je Projekt, Kunde, Artikel und Gesellschaft. Mit Währungsumrechnung in Konzern-, Beleg- und Gesellschaftswährung.",
+    kpis: "Auftragseingang nach Status (freigegeben, offen, storniert), Umsatz, Forecast, Vorjahresvergleich, Anzahl Projekte",
+    blocks: "Sales Orders, Sales Forecast, Projects, Customers, Exchange Rates",
+    price: 9900,
+  },
+  {
+    name: "Production Volume",
+    domain: "Produktion",
+    who: "Produktionsleitung",
+    text: "Wie viel ist je Produktlinie verkauft und damit zu produzieren, und wie viel Kapazität bleibt frei?",
+    kpis: "Verkaufte Stückzahl, Nettobetrag, Vorjahresvergleich, Kapazität und Restkapazität je Produktlinie",
+    blocks: "Sales Orders, Items",
+    price: 8900,
+  },
+  {
+    name: "Picking Performance",
+    domain: "Logistik",
+    who: "Lagerleitung",
+    text: "Wie produktiv ist die Kommissionierung? Pick- und Put-Leistung je Mitarbeiter, Arbeitsklasse und Lagerplatz.",
+    kpis: "Picks pro Stunde je Mitarbeiter, Pick- und Put-Mengen, Pick-Dauer, Picks je Container, Retouren- und Abholquote",
+    blocks: "Warehouse Work, Containers, Loads and Shipments",
+    price: 9900,
+  },
+  {
+    name: "Outbound Volume Performance",
+    domain: "Logistik",
+    who: "Versand und Logistik",
+    text: "Wie viel verlässt das Lager? Versandvolumen nach Ladungen, Sendungen und Containern.",
+    kpis: "Anzahl Ladungen, Sendungen, Container und Ladungspositionen, je Service- und Containerkategorie",
+    blocks: "Loads and Shipments, Containers",
+    price: 9900,
+  },
+  {
+    name: "Order Quality",
+    domain: "Logistik",
+    who: "Kundenservice, Qualität",
+    text: "Wie gut läuft der Versand je Verkaufsauftrag, von der Erfüllung bis zum Packen?",
+    kpis: "Verteilung von Order Fulfillment, Inventory Accuracy, Packing Priority und Packing Response, Anzahl Aufträge und Artikel",
+    blocks: "Sales Orders, Customers, Items",
+    price: 9900,
+  },
+];
+
+const filters = ["Alle", "Logistik", "Produktion", "Vertrieb"];
+
+const logistics = products.filter((p) => p.domain === "Logistik");
+const logisticsSum = logistics.reduce((s, p) => s + p.price, 0);
+const packagePrice = 22900;
+
+const included = [
+  "Tägliche Überwachung der Ladeläufe in TEST und PROD",
+  "Fehleranalyse und Korrektur über Feature-Branch, Pull Request und Ihr Gate",
+  "Anpassung an D365-Updates und Änderungen an Quelltabellen",
+  "Monatlicher Betriebsbericht aus Journal und Prüfbelegen",
+  "4 Stunden kleine Änderungen pro Monat, z. B. ein neues Measure",
+  "Reaktion auf Störungen am nächsten Arbeitstag",
+];
+
+const notIncluded = [
+  "Anpassungen an D365 F&O selbst",
+  "Mehr als 10 kundenspezifische Felder oder Tabellen je Produkt",
+  "Datenquellen außer D365 F&O und Excel-Stammdaten",
+  "Fabric-Kapazität und Lizenzen, die tragen Sie",
+  "Schreibender Zugriff auf PROD",
+];
+
+const needs = [
+  "Fabric-Kapazität ab F8 und Zugang für den Agenten in DEV und TEST",
+  "Lesender Datenzugang zu D365 F&O über Fabric",
+  "Eine fachliche Ansprechperson je Produkt, ca. 4 Stunden",
+  "Designvorgaben für Berichte, falls vorhanden",
+];
+
+const offer = (name: string, description: string, price: number, unitText?: string) => ({
+  "@type": "Offer",
+  itemOffered: { "@type": "Service", name, description },
+  priceSpecification: {
+    "@type": unitText ? "UnitPriceSpecification" : "PriceSpecification",
+    price: String(price),
+    priceCurrency: "EUR",
+    valueAddedTaxIncluded: false,
+    ...(unitText ? { unitText } : {}),
+  },
+});
+
+const catalogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Analyseprodukte für D365 F&O auf Microsoft Fabric",
+  provider: { "@type": "ProfessionalService", name: "Capygator", url: "https://capygator.com" },
+  areaServed: ["DE", "AT", "CH"],
+  url: "https://capygator.com/preise",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Festpreise",
+    itemListElement: [
+      offer("Fit-Check", "Workshop und Bericht mit Festpreisangebot", 1900),
+      offer("Plattform-Starter", "DEV, TEST und PROD mit D365-Anbindung", 9900),
+      ...products.map((p) => offer(p.name, p.text, p.price)),
+      offer("Logistik-Paket", "Picking, Outbound Volume und Order Quality", packagePrice),
+      offer("Data Agent für Teams", "Je Analyseprodukt", 2900),
+      offer("Betrieb Plattform", "Betrieb im Abo", 490, "Monat"),
+      offer("Betrieb je Analyseprodukt", "Betrieb im Abo", 690, "Monat"),
+    ],
+  },
+};
 ---
 
 <PageLayout
-  schema={preiseSchemas}
-  title="Preise — Transparent und fair | Capygator"
-  description="Drei Pakete für Power BI & Microsoft Fabric im DACH-Mittelstand. Ab 140 €/h — Sprint, Projekt oder Partnerschaft. Transparent und ohne Überraschungen."
+  schema={catalogSchema}
+  title="Preise — Analyseprodukte zum Festpreis | Capygator"
+  description="Fertige Analyseprodukte für D365 F&O auf Microsoft Fabric zum Festpreis: Vertrieb, Produktion, Logistik. Fit-Check 1.900 €, Produkte ab 8.900 €, Betrieb im Abo."
 >
   <link rel="preconnect" href="https://prod.spline.design" slot="head" />
 
   <section class="page-hero band">
     <div class="wrap hero-split">
-      <div class="hero-content">
-        <p class="eyebrow animate-fade-up delay-1">Preise</p>
+      <div>
+        <p class="eyebrow animate-fade-up delay-1">
+          Für D365 Finance &amp; Operations auf Microsoft Fabric
+        </p>
         <h1 class="animate-fade-up delay-2">
-          Drei Pakete.<br />
-          <span class="text-accent">Null Überraschungen.</span>
+          Fertige Analyseprodukte.<br />
+          <span class="text-accent">Fester Preis.</span> Nachweisbar gebaut.
         </h1>
         <p class="lead animate-fade-up delay-3">
-          Transparenz ist mir wichtig. Sie wissen vorher was es kostet — und ich liefere was ich
-          verspreche.
+          Vom D365-Beleg bis zum fertigen Power-BI-Bericht: Mein Fabric Agent baut jedes Produkt
+          nach einem festen, geprüften Ablauf. Sie wissen vorher, was Sie bekommen und was es
+          kostet.
         </p>
+        <div class="cta animate-fade-up delay-4">
+          <a class="btn" href="/kontakt">Fit-Check anfragen</a>
+          <a class="btn ghost" href="#produkte">Produkte ansehen</a>
+        </div>
+        <p class="hero-note">Fertigung und Distribution · Lager, Versand, Produktion, Vertrieb</p>
       </div>
       <div class="hero-spline">
         <HeroSpline client:idle />
@@ -108,61 +202,223 @@ const preiseSchemas = offerSchemas;
     </div>
   </section>
 
-  <!-- PRICING CARDS -->
-  <section class="pricing-section">
-    <div class="container">
-      <div class="pricing-grid">
-        <div class="animate-fade-up delay-5">
-          <PricingCard
-            name="Sprint"
-            days={5}
-            hourlyRate={200}
-            description="In 5 Tagen wissen Sie, wo Sie stehen. Assessment, Workshop oder ein konkretes Problem gelöst."
-          />
+  <section class="band alt promises" aria-label="Was Sie bekommen">
+    <div class="wrap grid">
+      {
+        promises.map((x) => (
+          <div>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="band" id="weg">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>In fünf Schritten zu Ihren Analysen</h2>
+        <p>
+          Jeder Schritt hat einen festen Preis. Der Betrieb beginnt, sobald Ihr erstes Produkt live
+          ist, und läuft danach parallel mit.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li class="card step">
+              <span class="step-no" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+              <p class="step-price">{s.p}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="band alt" id="produkte">
+    <div class="wrap">
+      <div class="store-head">
+        <div class="sec-head">
+          <h2>Analyseprodukte zum Festpreis</h2>
+          <p>
+            Jedes Produkt enthält die nötigen Data Products und Aggregate, ein Semantic Model mit
+            Measures und Zeilensicherheit, einen Power-BI-Bericht mit bis zu 4 Seiten, Prüfbelege
+            und Dokumentation im Data Marketplace.
+          </p>
         </div>
-        <div class="animate-fade-up delay-6">
-          <PricingCard
-            name="Projekt"
-            days={20}
-            hourlyRate={170}
-            description="Von Assessment bis Go-Live. Eine Fabric-Migration, ein Semantic Model, eine BI App — fertig und übergeben."
-          />
-        </div>
-        <div class="animate-fade-up delay-7">
-          <PricingCard
-            name="Partnerschaft"
-            days={100}
-            hourlyRate={140}
-            highlighted
-            description="Ihr externer BI-Lead. Planung, Umsetzung und Coaching — solange wie nötig, nicht länger."
-          />
+        <div class="filters" role="group" aria-label="Nach Bereich filtern" data-filters hidden>
+          {
+            filters.map((f) => (
+              <button type="button" data-filter={f} aria-pressed={f === "Alle" ? "true" : "false"}>
+                {f}
+              </button>
+            ))
+          }
         </div>
       </div>
-      <p class="pricing-note">
-        Alle Preise netto, zzgl. MwSt. Abrechnung nach Aufwand innerhalb des Pakets.
-      </p>
+
+      <div class="products">
+        {
+          products.map((p) => (
+            <article class="card product" data-domain={p.domain}>
+              <div class="product-top">
+                <span class="product-domain">{p.domain}</span>
+                <span class="product-who">{p.who}</span>
+              </div>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <dl class="product-facts">
+                <div>
+                  <dt>Kennzahlen</dt>
+                  <dd>{p.kpis}</dd>
+                </div>
+                <div>
+                  <dt>Bausteine</dt>
+                  <dd>{p.blocks}</dd>
+                </div>
+              </dl>
+              <div class="product-foot">
+                <span class="price">{formatEuro(p.price)}</span>
+                <a class="btn ghost" href="/kontakt">
+                  Anfragen<span class="sr-only"> {p.name}</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="extras">
+        <div class="card extra extra-package">
+          <span class="product-domain">Paket</span>
+          <h3>Logistik-Paket</h3>
+          <p>
+            Picking Performance, Outbound Volume Performance und Order Quality zusammen. Die drei
+            teilen sich Bausteine, daher günstiger.
+          </p>
+          <p class="extra-price">
+            <span class="price">{formatEuro(packagePrice)}</span>
+            <s>statt {formatEuro(logisticsSum)}</s>
+          </p>
+        </div>
+        <div class="card extra">
+          <span class="product-domain">Erweiterung</span>
+          <h3>Data Agent für Teams</h3>
+          <p>
+            Fragen in Microsoft Teams oder Copilot stellen, Antworten direkt aus Ihrem Semantic
+            Model. Mit Beschreibungen, Synonymen und Anweisungen, damit die Antworten stimmen.
+          </p>
+          <p class="extra-price">
+            <span class="price">{formatEuro(2900)}</span> je Produkt
+          </p>
+        </div>
+        <div class="card extra extra-open">
+          <span class="product-domain">Individuell</span>
+          <h3>Ihr Thema fehlt?</h3>
+          <p>
+            Was der Store nicht abdeckt, baue ich neu. Jedes neue Produkt beginnt mit einem eigenen
+            Fit-Check und wird dann zum Festpreis angeboten.
+          </p>
+          <a class="extra-link" href="/kontakt">Neues Produkt anfragen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="betrieb">
+    <div class="wrap two-col">
+      <div>
+        <div class="sec-head">
+          <h2>Läuft. Jeden Tag. Mit Beleg.</h2>
+          <p>
+            Das Abo startet mit Ihrem ersten Produkt und wächst mit jedem weiteren. Es deckt den
+            Betrieb gelieferter Produkte ab. Neue Produkte, Berichte oder Quellen biete ich einzeln
+            zum Festpreis an.
+          </p>
+        </div>
+        <div class="card subscription">
+          <p><span class="price">{formatEuro(490)}</span> pro Monat für die Plattform</p>
+          <p><span class="price">+ {formatEuro(690)}</span> pro Monat je Analyseprodukt</p>
+          <p class="small">Laufzeit 12 Monate, danach monatlich kündbar.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Im Abo enthalten</h3>
+        <ul class="check">{included.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="umfang">
+    <div class="wrap two-col">
+      <div>
+        <h2 class="h-sm">Was nicht enthalten ist</h2>
+        <ul class="check">{notIncluded.map((x) => <li>{x}</li>)}</ul>
+        <p class="small">Zusätzlicher Aufwand nach Absprache zu 170 € pro Stunde.</p>
+      </div>
+      <div>
+        <h2 class="h-sm">Was ich von Ihnen brauche</h2>
+        <ul class="check">{needs.map((x) => <li>{x}</li>)}</ul>
+        <p class="small">
+          Typische Dauer: Plattform-Starter mit erstem Produkt 2–3 Wochen, jedes weitere Produkt
+          etwa 1 Woche.
+        </p>
+      </div>
     </div>
   </section>
 
   <CTABanner
-    headline="30 Minuten. Null Verpflichtung."
-    subline="Im Erstgespräch finden wir heraus, welcher Umfang für Ihr Vorhaben sinnvoll ist."
+    headline="Starten Sie mit dem Fit-Check"
+    subline="1 bis 1,5 Tage: ein Workshop mit Ihnen, danach ein Bericht mit Empfehlung und Festpreisangebot. Die 1.900 € werden bei Beauftragung voll angerechnet."
+    button="Fit-Check anfragen"
   />
+
+  <p class="price-note">Alle Preise netto zzgl. MwSt.</p>
 </PageLayout>
+
+<script>
+  const group = document.querySelector<HTMLElement>("[data-filters]");
+  if (group) {
+    group.hidden = false;
+    const buttons = group.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>(".product[data-domain]");
+    buttons.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        cards.forEach((c) => {
+          c.hidden = f !== "Alle" && c.dataset.domain !== f;
+        });
+      })
+    );
+  }
+</script>
 
 <style>
   .hero-split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 56px);
     align-items: center;
   }
 
   .hero-spline {
-    height: 420px;
+    height: 440px;
     position: relative;
     border-radius: var(--radius-card);
     overflow: hidden;
+  }
+
+  .hero-note {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
   }
 
   @media (max-width: 860px) {
@@ -174,35 +430,305 @@ const preiseSchemas = offerSchemas;
     }
   }
 
-  .pricing-section {
-    padding: 2rem 0 4rem;
-    position: relative;
-    z-index: 2;
+  h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    line-height: 1.25;
   }
 
-  .pricing-grid {
+  .promises h3 {
+    font-size: 17px;
+  }
+
+  .promises p {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--color-text-secondary);
+  }
+
+  /* Schritte */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    align-items: stretch;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 16px;
   }
 
-  .pricing-grid > div {
+  .step {
     display: flex;
     flex-direction: column;
   }
 
-  .pricing-note {
-    text-align: center;
-    color: var(--color-text-muted);
-    font-size: 0.8rem;
-    margin-top: 2rem;
+  .step p {
+    color: var(--color-text-secondary);
   }
 
-  @media (max-width: 768px) {
-    .pricing-grid {
-      grid-template-columns: 1fr;
-      max-width: 400px;
-    }
+  .step-no {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-deep);
+  }
+
+  .step .step-price {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  /* Store */
+  .store-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0 24px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  .filters button {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-badge);
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-primary);
+    font: 600 14px/1 var(--font-body);
+    cursor: pointer;
+  }
+
+  .filters button:hover {
+    border-color: var(--color-accent-deep);
+  }
+
+  .filters button[aria-pressed="true"] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg-primary);
+  }
+
+  .products,
+  .extras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+  }
+
+  .extras {
+    margin-top: 20px;
+  }
+
+  .product,
+  .extra {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .product[hidden] {
+    display: none;
+  }
+
+  .product p,
+  .extra p {
+    margin-top: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .product h3,
+  .extra h3 {
+    font-size: 22px;
+  }
+
+  .product-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .product-domain {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .product-who {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    text-align: right;
+  }
+
+  .product-facts {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .product-facts dt {
+    display: inline;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .product-facts dt::after {
+    content: ": ";
+  }
+
+  .product-facts dd {
+    display: inline;
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .product-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .price {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .extra-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: auto !important;
+  }
+
+  .extra-price s {
+    color: var(--color-text-secondary);
+  }
+
+  .extra-package {
+    border-color: var(--color-accent-deep);
+    background: linear-gradient(180deg, var(--color-accent-dim), var(--color-bg-card) 60%);
+  }
+
+  .extra-open {
+    border-style: dashed;
+  }
+
+  .extra-link {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  /* Betrieb und Umfang */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 48px;
+    align-items: start;
+  }
+
+  .two-col .sec-head {
+    margin-bottom: 24px;
+  }
+
+  .subscription {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .subscription p {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .small {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+
+  .h-sm {
+    font-size: clamp(24px, 2.6vw, 30px);
+    margin-bottom: 20px;
+  }
+
+  .check {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .h-sm + .check {
+    margin-top: 0;
+  }
+
+  .check li {
+    position: relative;
+    padding-left: 22px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .check li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+
+  .price-note {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    margin: -40px 0 48px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 </style>

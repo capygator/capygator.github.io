@@ -22,7 +22,7 @@ Astro 5.x Static Site mit React 19 Islands für Interaktivität. TailwindCSS 4.x
 - `src/layouts/` — BaseLayout (HTML-Shell, SEO, Fonts) + PageLayout
 - `src/components/layout/` — Header, Footer
 - `src/components/sections/` — Seitenabschnitte (CTABanner)
-- `src/components/ui/` — UI-Komponenten (PricingCard, HeroSpline = Spline-Roboter auf /preise, card.tsx)
+- `src/components/ui/` — UI-Komponenten (HeroSpline = Spline-Roboter auf /preise, card.tsx)
 - `src/styles/global.css` — Design-System mit TailwindCSS @theme (Custom Properties für Farben, Typografie, Spacing)
 - `src/lib/utils.ts` — `cn()` (clsx + twMerge) und `formatEuro()`
 - `public/` — Statische Assets (Logo, CNAME, favicon, robots.txt)
@@ -78,7 +78,7 @@ Relaunch Dezember 2026 auf Basis des Fabric-Agent-Designs. Alter Stand gesichert
 
 ```
 / (Home, Fabric Agent)       → index.astro
-/preise                      → preise.astro   (Hero mit Spline-Roboter)
+/preise                      → preise.astro   (Festpreis-Produkte, Hero mit Spline-Roboter)
 /kontakt                     → kontakt.astro  (Formspree-Formular)
 /impressum                   → impressum.astro
 /datenschutz                 → datenschutz.astro
@@ -94,7 +94,13 @@ Inhalte stehen als Arrays im Frontmatter und werden serverseitig gerendert. Einz
 
 ## Preise
 
-3 Pakete (PricingCard): Sprint ab 5 Tagen 200 €/h · Projekt ab 20 Tagen 170 €/h · Partnerschaft ab 100 Tagen 140 €/h („Beliebt“). Nur Stundensätze, keine Festpreise. Alle Preise netto. Schema.org Offer mit Stundensatz.
+Festpreise für Analyseprodukte auf D365 F&O + Fabric (seit Dezember 2026, vorher Stundensätze). Inhalte als Arrays in `preise.astro`:
+
+- Fit-Check 1.900 € (1–1,5 Tage, wird angerechnet) · Plattform-Starter 9.900 €
+- Produkte: Sales 9.900 € · Production Volume 8.900 € · Picking Performance, Outbound Volume Performance, Order Quality je 9.900 € · Logistik-Paket 22.900 €
+- Data Agent für Teams 2.900 € je Produkt · Betrieb 490 €/Monat + 690 € je Produkt · Zusatzaufwand 170 €/h
+- Produkttexte nur mit Kennzahlen, die gebaut sind; allgemein formuliert, kein Kundenname
+- Alle Preise netto. Schema.org `Service` mit `OfferCatalog`.
 
 ## Design-System
 
