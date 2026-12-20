@@ -182,7 +182,7 @@ const catalogSchema = {
         </p>
         <h1 class="animate-fade-up delay-2">
           Fertige Analyseprodukte.<br />
-          <span class="text-accent">Fester Preis.</span> Nachweisbar gebaut.
+          <span class="text-accent">Fester Preis.</span>
         </h1>
         <p class="lead animate-fade-up delay-3">
           Vom D365-Beleg bis zum fertigen Power-BI-Bericht: Mein Fabric Agent baut jedes Produkt
@@ -331,7 +331,7 @@ const catalogSchema = {
   </section>
 
   <section class="band" id="betrieb">
-    <div class="wrap two-col">
+    <div class="wrap two-col two-col-stretch">
       <div>
         <div class="sec-head">
           <h2>Läuft. Jeden Tag. Mit Beleg.</h2>
@@ -656,6 +656,11 @@ const catalogSchema = {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 48px;
     align-items: start;
+  }
+
+  /* Betrieb: beide Boxen schließen unten bündig ab */
+  .two-col-stretch {
+    align-items: stretch;
   }
 
   .two-col .sec-head {
