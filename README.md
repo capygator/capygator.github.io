@@ -29,13 +29,13 @@ npm run test       # Vitest
 
 ## Seiten
 
-| Pfad                         | Datei           | Inhalt                                                  |
-| ---------------------------- | --------------- | ------------------------------------------------------- |
-| `/`                          | `index.astro`   | Landingpage „Full-Stack-Agent für Fabric“               |
-| `/preise`                    | `preise.astro`  | Pakete Sprint / Projekt / Partnerschaft, Spline-Roboter |
-| `/kontakt`                   | `kontakt.astro` | Formular (Formspree)                                    |
-| `/impressum`, `/datenschutz` |                 | Rechtliches, nicht in der Sitemap                       |
-| `404`                        | `404.astro`     | Fehlerseite, `noindex`                                  |
+| Pfad                         | Datei           | Inhalt                                        |
+| ---------------------------- | --------------- | --------------------------------------------- |
+| `/`                          | `index.astro`   | Landingpage „Full-Stack-Agent für Fabric“     |
+| `/preise`                    | `preise.astro`  | Analyseprodukte zum Festpreis, Spline-Roboter |
+| `/kontakt`                   | `kontakt.astro` | Formular (Formspree)                          |
+| `/impressum`, `/datenschutz` |                 | Rechtliches, nicht in der Sitemap             |
+| `404`                        | `404.astro`     | Fehlerseite, `noindex`                        |
 
 Alte Leistungsseiten leiten auf Abschnitte der Startseite um (`astro.config.mjs`):
 `/fabric` → `/#plattform`, `/power-bi` → `/#faehigkeiten`, `/agentic-engineering` → `/#ablauf`.
@@ -49,7 +49,7 @@ src/
 ├── components/
 │   ├── layout/      # Header, Footer
 │   ├── sections/    # CTABanner
-│   └── ui/          # PricingCard, HeroSpline, ...
+│   └── ui/          # HeroSpline, card, ...
 ├── styles/global.css   # Design-Tokens (@theme)
 └── lib/utils.ts     # cn(), formatEuro()
 
