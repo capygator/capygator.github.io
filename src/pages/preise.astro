@@ -286,7 +286,10 @@ const catalogSchema = {
               </dl>
               <div class="product-foot">
                 <span class="price">{formatEuro(p.price)}</span>
-                <a class="btn ghost" href="/kontakt">
+                <a
+                  class="btn ghost"
+                  href={`/kontakt?interesse=analyseprodukt&produkt=${encodeURIComponent(p.name)}`}
+                >
                   Anfragen<span class="sr-only"> {p.name}</span>
                 </a>
               </div>
@@ -326,7 +329,7 @@ const catalogSchema = {
             Was der Store nicht abdeckt, baue ich neu. Jedes neue Produkt beginnt mit einem eigenen
             Fit-Check und wird dann zum Festpreis angeboten.
           </p>
-          <a class="extra-link" href="/kontakt">Neues Produkt anfragen</a>
+          <a class="extra-link" href="/kontakt?interesse=neues-produkt">Neues Produkt anfragen</a>
         </div>
       </div>
     </div>
