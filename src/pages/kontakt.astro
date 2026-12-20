@@ -358,6 +358,27 @@ const contactSchema = {
   const form = document.getElementById("contact-form") as HTMLFormElement | null;
   const statusEl = document.getElementById("form-status");
 
+  // Vorauswahl aus /preise: ?interesse=<option value>&produkt=<Produktname>
+  // Muss zu den Namen in `products` in preise.astro passen.
+  const KNOWN_PRODUCTS = [
+    "Sales",
+    "Production Volume",
+    "Picking Performance",
+    "Outbound Volume Performance",
+    "Order Quality",
+  ];
+  const params = new URLSearchParams(window.location.search);
+  const select = document.getElementById("package") as HTMLSelectElement | null;
+  const interest = params.get("interesse");
+  if (select && interest && Array.from(select.options).some((o) => o.value === interest)) {
+    select.value = interest;
+  }
+  const product = params.get("produkt");
+  const message = document.getElementById("message") as HTMLTextAreaElement | null;
+  if (message && product && KNOWN_PRODUCTS.includes(product) && !message.value) {
+    message.value = `Ich interessiere mich für das Analyseprodukt ${product}.`;
+  }
+
   if (form && statusEl) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
