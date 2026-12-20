@@ -259,10 +259,6 @@ li a:hover {
   font-size: 15.5px;
 }
 
-/* Accent text */
-.text-accent {
-  color: var(--color-accent);
-}
 
 /* ============================================
    ANIMATIONS
